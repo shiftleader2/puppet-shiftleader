@@ -18,8 +18,8 @@ class shiftleader::apt (
     release  => $release,
     repos    => 'main',
     key      => {
-      'name'   => 'Shiftleader2.asc',
-      'source' => 'https://repo.it.ntnu.no/shiftleader2/shiftleader2.asc'
+      'name'   => 'Shiftleader2.gpg',
+      'source' => 'https://repo.it.ntnu.no/shiftleader2/SHIFTLEADER2-GPG-KEY'
     },
     tag      => 'shiftleader-repo',
   }
