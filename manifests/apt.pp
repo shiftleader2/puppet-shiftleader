@@ -6,19 +6,20 @@ class shiftleader::apt (
   include ::shiftleader::deps
 
   $release = $::facts['os']['distro']['codename'] ? {
-    'focal' => 'jammy',
-    'noble' => 'jammy',
-    default => $::facts['os']['distro']['codename'],
+    'focal'    => 'jammy',
+    'noble'    => 'jammy',
+    'resolute' => 'jammy',
+    default    => $::facts['os']['distro']['codename'],
   }
 
   apt::source { 'ShiftLeader2':
     ensure   => $ensure,
-    location => "https://repo.it.ntnu.no/shiftleader2",
+    location => 'https://repo.it.ntnu.no/shiftleader2',
     release  => $release,
     repos    => 'main',
     key      => {
-      'id'     => '72C3A8E3E830504BA71A8AAE733E24CF0D6F268E',
-      'source' => 'https://repo.it.ntnu.no/shiftleader2/shiftleader2.gpg.key'
+      'name'   => 'Shiftleader2.gpg',
+      'source' => 'https://repo.it.ntnu.no/shiftleader2/SHIFTLEADER2-GPG-KEY'
     },
     tag      => 'shiftleader-repo',
   }
